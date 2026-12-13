@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7e8ed">
+<title>Evuu's Travel Checklist 💗</title>
+<style>
+:root{--ink:#624557;--muted:#927989;--pink:#c77f9e;--line:#f0dce4;--paper:#fffdfd;--bg:#fff8f8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff7f7,#fffdf9 55%,#fbf5fa);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(760px,100%);margin:auto;padding:22px 16px 40px}
+.hero{padding:34px 20px 30px;text-align:center;border-radius:26px;background:linear-gradient(145deg,#f7e2e9,#fff0e7 58%,#f2e8f5);box-shadow:0 12px 35px #9c6d8012}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#a16e83;font-weight:800}
+.hero .art{font-size:30px;margin:14px 0}
+h1{font:normal 40px/1.1 Georgia,serif;color:#754e65;margin:8px 0}
+.hero p{font-size:13px;color:#896979;margin:9px 0}
+.tagline{font:italic 16px Georgia,serif;margin-top:18px}
+.card{background:#ffffffd9;border:1px solid var(--line);border-radius:19px;padding:17px;margin-top:16px;box-shadow:0 7px 25px #9c6d8009}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.progress-title{font-weight:750;font-size:15px}.muted{color:var(--muted);font-size:12px;margin-top:4px}
+.percent{font-size:27px;color:var(--pink);font-weight:800}
+.track{height:9px;border-radius:20px;background:#f1e6eb;overflow:hidden;margin:13px 0 8px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#d58ba6,#aa80b7);border-radius:20px;transition:width .2s}
+.counts{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.donebanner{display:none;margin-top:12px;padding:11px;background:#eff7ee;color:#47714c;border-radius:12px;text-align:center;font-size:13px}
+.section-title{font-weight:800;font-size:17px;margin:23px 2px 5px}
+.section-sub{font-size:12px;color:var(--muted);margin:0 2px 12px}
+.category{border:1px solid var(--line);border-radius:16px;background:#fff;margin:9px 0;overflow:hidden}
+.cathead{width:100%;border:0;background:transparent;color:var(--ink);display:flex;align-items:center;gap:11px;padding:14px;text-align:left;cursor:pointer}
+.caticon{width:39px;height:39px;display:grid;place-items:center;background:#faedf1;border-radius:12px;font-size:19px;flex-shrink:0}
+.catmeta{flex:1}.catname{font-weight:750;font-size:14px}.catcount{font-size:11px;color:var(--muted);margin-top:3px}
+.arrow{color:var(--muted);transition:transform .2s}.cathead[aria-expanded=true] .arrow{transform:rotate(180deg)}
+.items{padding:0 15px 11px}.items[hidden]{display:none}
+.item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f3e9ed;font-size:13px;line-height:1.5;cursor:pointer}
+.item:last-child{border:0}.item input{appearance:none;width:19px;height:19px;flex-shrink:0;border:1.6px solid #c99aac;border-radius:6px;margin:1px 0 0;cursor:pointer}
+.item input:checked{background:#bd7898;border-color:#bd7898}.item input:checked:after{content:"✓";display:block;color:white;text-align:center;font-weight:bold;font-size:14px;line-height:17px}
+.item.done span{text-decoration:line-through;color:#a995a1}
+.tools{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:13px 0}
+button.smallbtn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 12px;color:var(--ink);font-size:12px;cursor:pointer}
+.love{margin-top:24px;padding:25px 20px;text-align:center;border-radius:23px;background:linear-gradient(145deg,#f9e7ed,#fff0e6);color:#70475d}
+.love .envelope{font-size:28px}.love .eyebrow{margin-top:9px}
+.love h2{font:normal 29px/1.2 Georgia,serif;color:#804e68;margin:13px 0}
+.love p{font-size:14px;line-height:1.85;color:#805f6e;margin:12px 0}
+.love .sign{font:italic 20px Georgia,serif;color:#a05f7d;margin-top:17px}
+footer{text-align:center;font-size:11px;color:#a58b99;padding:17px 0}
+@media(min-width:600px){main{padding-top:32px}.hero{padding:42px 25px}h1{font-size:48px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+ <div class="eyebrow">A little something for you ♡</div>
+ <div class="art">✈️ 💗 🌷</div>
+ <h1>Evuu's Travel<br>Checklist</h1>
+ <p>Banaras &amp; Ayodhya · 5 Days of Memories</p>
+ <div class="tagline">Pack your bags, pretty girl!</div>
+ <p>Your little travel companion, made with love ♡</p>
+</header>
+<section class="card" aria-label="Packing progress">
+ <div class="row"><div><div class="progress-title">Your packing progress</div><div class="muted" id="progress-caption">Let's get everything ready!</div></div><div class="percent" id="percent">0%</div></div>
+ <div class="track"><div class="fill" id="progress-fill"></div></div>
+ <div class="counts"><span id="packed-count">0 packed</span><span id="remaining-count">0 remaining</span></div>
+ <div class="donebanner" id="all-done">🎉 Everything is packed! You're ready for your beautiful journey!</div>
+</section>
+<div class="row" style="margin-top:23px"><div class="section-title" style="margin:0">The packing list 🧳</div><button class="smallbtn" id="expand-all">Expand all</button></div>
+<p class="section-sub">Tick each item once it's safely in your bag.</p>
+<div id="categories"></div>
+<div class="tools"><span class="muted">Your progress updates as you go ♡</span><button class="smallbtn" id="reset">↻ Reset checklist</button></div>
+<section class="love">
+ <div class="envelope">💌</div><div class="eyebrow">A little message for you</div>
+ <h2>Have the happiest journey, Evuu! ❤️</h2>
+ <p>I wish you a very, very happy journey, baby! I hope these five days are filled with beautiful memories, happiness, peaceful moments and lots of smiles. Enjoy every little moment, explore new places, pray with all your heart and make the most of this trip. 🥹</p>
+ <p>And please, take good care of yourself, okay? Don't skip your meals, stay hydrated, keep your belongings safe and be careful wherever you go. I want you to enjoy every bit of this trip, but most importantly, I want you to be safe. ❤️</p>
+ <p>I'm going to miss you a lot, and I know I'll be waiting to hear all your stories when you're back. Wish I could be there with you, but for now, sending you the biggest hug and all my love. 🫂</p>
+ <h2 style="font-size:24px">Travel safe, my love! 💗</h2>
+ <p>Come back with lots of pictures, stories and that beautiful smile of yours.</p>
+ <div class="sign">I love you, Evuu. ❤️</div><p>Always yours ♡</p>
+</section>
+<footer>Made with lots of love, just for Evuu 🌷</footer>
+</main>
+<script>
+const groups=[
+{icon:'🪪',name:'Documents & Money',items:['Aadhaar card / valid original ID','2–3 photocopies of ID','Train / flight / bus tickets','Hotel or dharamshala booking confirmation','Temple darshan booking receipts, if any','Emergency contact numbers written on paper','Wallet','Sufficient cash','ATM / debit / credit card','Check UPI is working','Small notes (₹10, ₹20, ₹50)','Keep some emergency cash separately']},
+{icon:'👗',name:'Clothes & Outfits',items:['5 sets of daily clothes','1–2 extra tops / shirts','2–3 pairs of trousers / jeans','5 sets of underwear','5 pairs of socks','2–3 innerwear / vests','1 set of nightwear','1 warm jacket','1 hoodie / sweater','1 extra warm layer for early morning','Modest / comfortable temple outfit','1 extra outfit in case clothes get wet','3–5 handkerchiefs','Bath towel / small towel','Comfortable walking shoes','Slippers / sandals','Extra footwear if space permits','Warm socks for chilly mornings','Scarf / muffler']},
+{icon:'🛕',name:'Temple & Darshan Essentials',items:['Clothes suitable for temple visits','Small bag, if permitted','Government ID for darshan','Darshan pass / booking confirmation','Some small cash for offerings','Small hand towel','Tissues','Hand sanitiser','Socks for comfort after removing footwear','Check mobile phone and bag restrictions beforehand','Check current temple entry rules']},
+{icon:'🧴',name:'Toiletries & Personal Care',items:['Toothbrush','Toothpaste','Face wash','Bathing soap / body wash','Shampoo / shampoo sachets','Hair oil','Comb / hairbrush','Deodorant','Perfume','Moisturiser / body lotion','Lip balm','Sunscreen','Face cream','Shaving kit / razor','Nail cutter','Earbuds / cotton buds','Wet wipes','Dry tissues','Toilet paper / pocket tissues','Hand sanitiser','Small mirror','Laundry soap / detergent sachets']},
+{icon:'💊',name:'Medicines & Health',items:['Regular prescribed medicines','Prescription / medicine details','Basic pain relief medicine, if suitable','Cold / cough medicine','ORS sachets','Band-aids','Antiseptic cream','Motion sickness medicine, if needed','Antacid, if needed','Personal allergy medicines','Mosquito repellent','Small first-aid pouch','Extra masks','Any personal medical essentials']},
+{icon:'📱',name:'Electronics & Gadgets',items:['Mobile phone','Phone charger','Charging adapter','Fully charged power bank','Earphones / headphones','Smartwatch charger, if applicable','Extra charging cable','Camera, if needed','Memory card / spare batteries, if needed','Travel extension board, optional','Offline maps downloaded','Tickets and hotel details saved offline']},
+{icon:'🎒',name:'Travel Comfort & Miscellaneous',items:['Main trolley / travel bag','Small daily backpack','Water bottle','Combination lock for luggage','Luggage name tag','Small umbrella / raincoat','Sunglasses','Cap / hat','Small notebook and pen','Safety pins','Needle and thread','Extra zip-lock bags','Plastic bags for dirty / wet clothes','Separate footwear bag','Foldable shopping bag','Snacks / biscuits / dry fruits','ORS / electrolyte drink, if needed','Travel pillow, optional','Eye mask / earplugs, optional','Small pouch for valuables']},
+{icon:'🔐',name:'Safety & Security',items:['Keep ID and tickets accessible','Keep cash in two separate places','Save hotel contact details','Share itinerary with family','Keep luggage locked','Keep valuables secure','Write backup phone number on paper','Check ATM / bank card access','Keep phone charged','Avoid leaving bags unattended']},
+{icon:'🏠',name:'Before Leaving Home',items:['Charge mobile phone to 100%','Fully charge power bank','Check all tickets and departure timings','Confirm hotel / dharamshala bookings','Check December weather forecast','Download offline maps','Download tickets and booking PDFs','Check ID documents','Turn off unnecessary electrical appliances','Close gas connection','Lock doors and windows','Inform family about travel','Check wallet, keys and luggage one last time']}
+];
+const root=document.getElementById('categories');
+let states=groups.map(g=>g.items.map(()=>false)),opened=groups.map(()=>false);
+const total=groups.reduce((n,g)=>n+g.items.length,0);
+function update(){
+ const n=states.flat().filter(Boolean).length;
+ document.getElementById('percent').textContent=Math.round(n/total*100)+'%';
+ document.getElementById('progress-fill').style.width=(n/total*100)+'%';
+ document.getElementById('packed-count').textContent=n+' packed';
+ document.getElementById('remaining-count').textContent=(total-n)+' remaining';
+ document.getElementById('progress-caption').textContent=n===total?'All done, beautiful! 🎉':n===0?"Let's get everything ready!":'Keep going, you are doing great! 💗';
+ document.getElementById('all-done').style.display=n===total?'block':'none';
+ groups.forEach((g,i)=>{const section=root.children[i];section.querySelector('.catcount').textContent=states[i].filter(Boolean).length+' / '+g.items.length+' packed';g.items.forEach((_,j)=>{const row=section.querySelectorAll('.item')[j];row.classList.toggle('done',states[i][j]);row.querySelector('input').checked=states[i][j];});});
+}
+groups.forEach((g,i)=>{
+ const section=document.createElement('section');section.className='category';
+ const head=document.createElement('button');head.className='cathead';head.type='button';head.setAttribute('aria-expanded','false');
+ const ico=document.createElement('span');ico.className='caticon';ico.textContent=g.icon;
+ const meta=document.createElement('span');meta.className='catmeta';
+ const name=document.createElement('div');name.className='catname';name.textContent=g.name;
+ const count=document.createElement('div');count.className='catcount';count.textContent='0 / '+g.items.length+' packed';
+ meta.append(name,count);const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='⌄';head.append(ico,meta,arrow);
+ const list=document.createElement('div');list.className='items';list.hidden=true;
+ g.items.forEach((item,j)=>{const label=document.createElement('label');label.className='item';const input=document.createElement('input');input.type='checkbox';input.setAttribute('aria-label',item);const span=document.createElement('span');span.textContent=item;input.addEventListener('change',()=>{states[i][j]=input.checked;update();});label.append(input,span);list.append(label);});
+ head.addEventListener('click',()=>{opened[i]=!opened[i];list.hidden=!opened[i];head.setAttribute('aria-expanded',String(opened[i]));});
+ section.append(head,list);root.append(section);
+});
+document.getElementById('expand-all').addEventListener('click',e=>{const expand=opened.some(v=>!v);opened=groups.map(()=>expand);groups.forEach((g,i)=>{root.children[i].querySelector('.items').hidden=!expand;root.children[i].querySelector('.cathead').setAttribute('aria-expanded',String(expand));});e.currentTarget.textContent=expand?'Collapse all':'Expand all';});
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Reset all packed items?')){states=groups.map(g=>g.items.map(()=>false));update();}});
+update();
+</script>
+</body>
+</html>
